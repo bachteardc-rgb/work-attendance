@@ -43,6 +43,23 @@ export default async function MainLayout({
               </li>
             )}
           </ul>
+          <div style={{
+            margin: "16px 14px 0",
+            padding: "12px 13px",
+            backgroundColor: "#eff6ff",
+            border: "1px solid #bfdbfe",
+            borderRadius: "8px",
+            fontSize: "12px",
+            lineHeight: 1.55,
+            color: "#1e3a8a"
+          }}>
+            <div style={{ fontWeight: "700", marginBottom: "4px", color: "#1d4ed8" }}>
+              📅 샘플 데이터 기준 안내
+            </div>
+            <div>
+              더미데이터는 <strong>2026년 12월</strong> 기준으로 입력되어 있습니다. 대시보드 달력에서 <strong>2026년 12월</strong>로 이동해 확인해 주세요.
+            </div>
+          </div>
         </nav>
         <div style={{ padding: "20px", borderTop: "1px solid #e5e7eb" }}>
           <div style={{ marginBottom: "10px", fontSize: "14px", color: "#374151" }}>

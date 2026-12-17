@@ -244,6 +244,13 @@ export default function CalendarView({ isAdmin }: { isAdmin: boolean }) {
           </div>
           <button type="button" onClick={() => goMonth(1)} style={navBtn}>다음달 ▶</button>
           <button type="button" onClick={goToday} style={{ ...navBtn, backgroundColor: "#2563eb", color: "#ffffff", border: "1px solid #2563eb" }}>오늘</button>
+          <button
+            type="button"
+            onClick={() => { setYear(2026); setMonth(12); setSelectedKey(null); }}
+            style={{ ...navBtn, backgroundColor: year === 2026 && month === 12 ? "#1e40af" : "#eff6ff", color: year === 2026 && month === 12 ? "#ffffff" : "#1d4ed8", border: "1px solid #bfdbfe" }}
+          >
+            2026년 12월
+          </button>
         </div>
 
         {isAdmin && (

@@ -282,13 +282,31 @@ export default function ApprovalsClient({
     }
   };
 
+  const handleSeedDemo = async () => {
+    setLoading("DEMO_SEED");
+    try {
+      const res = await fetch("/api/admin/demo-seed", { method: "POST" });
+      const data = await res.json();
+      if (res.ok) {
+        alert(data.message || "2026년 12월 샘플 데이터를 반영했습니다.");
+        window.location.reload();
+      } else {
+        alert(data.error || "샘플 데이터 생성에 실패했습니다.");
+      }
+    } catch {
+      alert("서버 통신 오류가 발생했습니다.");
+    } finally {
+      setLoading(null);
+    }
+  };
+
   const inputStyle = { padding: "8px 12px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "14px" };
   const labelStyle = { display: "block", marginBottom: "4px", fontSize: "13px", fontWeight: "600" as const, color: "#475569" };
 
   return (
     <div>
       {/* 서브 탭 네비게이션 */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "20px", borderBottom: "2px solid #e2e8f0", paddingBottom: "8px" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "20px", borderBottom: "2px solid #e2e8f0", paddingBottom: "8px", alignItems: "center" }}>
         <button
           onClick={() => setActiveTab("APPROVALS")}
           style={{
@@ -378,6 +396,24 @@ export default function ApprovalsClient({
           }}
         >
           휴가 종류 설정
+        </button>
+        <button
+          onClick={handleSeedDemo}
+          disabled={loading === "DEMO_SEED"}
+          style={{
+            marginLeft: "auto",
+            padding: "10px 14px",
+            backgroundColor: "#eff6ff",
+            color: "#1d4ed8",
+            border: "1px solid #bfdbfe",
+            borderRadius: "6px",
+            fontWeight: "600",
+            cursor: loading === "DEMO_SEED" ? "wait" : "pointer",
+            whiteSpace: "nowrap",
+            fontSize: "13px"
+          }}
+        >
+          {loading === "DEMO_SEED" ? "채우는 중..." : "2026년 12월 샘플 데이터 채우기"}
         </button>
       </div>
 
